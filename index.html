@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garage × The Bright Collective</title>
+<style>
+@font-face{font-family:"Ginto Nord";src:url(assets/fonts/ABCGintoGRKNord-Black-Trial.otf);font-weight:900}
+@font-face{font-family:"Ginto Nord";src:url(assets/fonts/ABCGintoGRKNord-Bold-Trial.otf);font-weight:700}
+@font-face{font-family:"Ginto Nord";src:url(assets/fonts/ABCGintoGRKNord-Medium-Trial.otf);font-weight:500}
+@font-face{font-family:"Diatype";src:url(assets/fonts/ABCDiatypeGreek-Regular-Trial.otf);font-weight:400}
+@font-face{font-family:"Diatype";src:url(assets/fonts/ABCDiatypeGreek-Medium-Trial.otf);font-weight:500}
+@font-face{font-family:"Diatype Mono";src:url(assets/fonts/ABCDiatypeGreekMono-Regular-Trial.otf);font-weight:400}
+@font-face{font-family:"Diatype Mono";src:url(assets/fonts/ABCDiatypeGreekMono-Medium-Trial.otf);font-weight:500}
+
+:root{
+  --bg:#0a0a0a; --ink:#f4f1ea; --mute:#8d8a84; --line:#2a2a2a;
+  --yellow:#ffe900; --magenta:#ff2e93; --orange:#ff7a1a; --cyan:#27d3ff; --lime:#b8f000; --purple:#9b5cff;
+  --s:1;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000;color:var(--ink)}
+body{font-family:"Diatype",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.deck{display:flex;flex-direction:column;align-items:center;gap:calc(24px*var(--s));padding:calc(24px*var(--s)) 0}
+.frame{width:calc(1920px*var(--s));height:calc(1080px*var(--s));position:relative;overflow:hidden;flex:none}
+.slide{width:1920px;height:1080px;transform:scale(var(--s));transform-origin:0 0;position:absolute;left:0;top:0;background:var(--bg);overflow:hidden}
+/* grain */
+.slide::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:screen;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+/* common chrome */
+.meta{position:absolute;left:80px;right:80px;top:56px;display:flex;justify-content:space-between;font:400 18px/1 "Diatype Mono",monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.meta b{color:var(--ink);font-weight:500}
+.foot{position:absolute;left:80px;right:80px;bottom:52px;display:flex;justify-content:space-between;align-items:center;font:400 16px/1 "Diatype Mono",monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.foot img{height:44px}
+.mono{font-family:"Diatype Mono",monospace}
+h1,h2,h3{font-family:"Ginto Nord",sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;line-height:.92}
+
+/* brush highlight (Garage) */
+.brush{position:relative;display:inline-block;padding:.08em .22em .02em;color:#0a0a0a;z-index:0}
+.brush::before{content:"";position:absolute;inset:0 -.04em;background:var(--c,var(--yellow));z-index:-1;filter:url(#rough);transform:rotate(-1deg)}
+.tag{display:inline-flex;align-items:center;gap:10px;font:500 18px/1 "Diatype Mono",monospace;text-transform:uppercase;letter-spacing:.06em;padding:10px 16px 9px;border:2px solid currentColor;border-radius:999px}
+.tag i{width:10px;height:10px;border-radius:50%;background:currentColor;display:block}
+.sticker{position:absolute;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+
+/* ---------- cover ---------- */
+.blogo{position:absolute;left:80px;top:120px;width:230px}
+.cover h1{position:absolute;left:80px;bottom:200px;font-size:124px}
+.cover .sub{position:absolute;left:86px;bottom:120px;font:400 26px/1.2 "Diatype Mono",monospace;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+
+/* ---------- asks ---------- */
+.asks h2{position:absolute;left:80px;top:150px;font-size:96px}
+.asks .cols{position:absolute;left:80px;right:80px;top:400px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.asks .col{border-top:3px solid var(--ink);padding-top:28px}
+.asks .n{font:500 22px/1 "Diatype Mono",monospace;color:var(--c)}
+.asks h3{font-size:52px;margin:30px 0 28px;line-height:1}
+.asks p{font-size:30px;line-height:1.36;color:#cfcac0;max-width:500px}
+
+/* ---------- ecosystem ---------- */
+.eco h2{position:absolute;left:80px;top:150px;font-size:80px}
+.eco .lead{position:absolute;left:84px;top:270px;font:400 24px/1 "Diatype Mono",monospace;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.eco .pillars{position:absolute;left:80px;right:80px;top:330px;bottom:140px;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.pillar{border:3px solid var(--c);border-radius:28px;padding:44px 48px;position:relative;display:flex;flex-direction:column}
+.pillar .k{font:500 20px/1 "Diatype Mono",monospace;color:var(--c);text-transform:uppercase;letter-spacing:.06em}
+.pillar h3{font-size:70px;margin:22px 0 22px;color:var(--c)}
+.pillar p{font-size:28px;line-height:1.35;max-width:640px}
+.pillar ul{list-style:none;margin-top:auto;display:flex;flex-direction:column;gap:12px}
+.pillar li{font:500 22px/1 "Diatype Mono",monospace;text-transform:uppercase;letter-spacing:.04em;display:flex;gap:16px;align-items:baseline}
+.pillar li span{color:var(--c);width:40px}
+
+/* ---------- category ---------- */
+.cat .left{position:absolute;left:80px;top:140px;width:600px;bottom:130px;display:flex;flex-direction:column}
+.cat .num{font:900 200px/.8 "Ginto Nord";color:var(--c);-webkit-text-stroke:0}
+.cat h2{font-size:68px;margin-top:40px}
+.cat .subt{font:500 24px/1.25 "Diatype Mono",monospace;text-transform:uppercase;letter-spacing:.03em;margin-top:22px;color:var(--c)}
+.cat .desc{font-size:27px;line-height:1.38;color:#d8d3c9;margin-top:30px;max-width:540px}
+.cat .left .tag{margin-top:34px;align-self:flex-start}
+.cat .right{position:absolute;left:760px;right:80px;top:140px;bottom:130px;display:flex;flex-direction:column;justify-content:center;gap:26px}
+.group{display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:center;padding:24px 0;border-top:2px solid var(--line)}
+.group:first-child{border-top:0}
+.people{display:flex;gap:30px}
+.cat.grid2 .people:has(.x){gap:16px}
+.person{width:calc(var(--w,150px) + 14px)}
+.ph{width:var(--w,150px);height:var(--w,150px);border-radius:50%;overflow:hidden;position:relative;outline:4px solid var(--c);outline-offset:5px;background:#222}
+.ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08)}
+.person .nm{font:700 14px/1.15 "Ginto Nord";text-transform:uppercase;margin-top:20px;overflow-wrap:anywhere}
+.person .hd{font:400 15px/1.2 "Diatype Mono",monospace;color:var(--mute);margin-top:6px;word-break:break-all}
+.person .fl{font:500 16px/1 "Diatype Mono",monospace;margin-top:8px;display:flex;gap:8px;align-items:center}
+.pf{font:500 12px/1 "Diatype Mono",monospace;padding:4px 6px 3px;border-radius:4px;background:var(--ink);color:#0a0a0a;letter-spacing:.04em}
+.idea{font-size:25px;line-height:1.38;color:#e9e4da;max-width:620px}
+a.person,a.row{color:inherit;text-decoration:none}
+a.person{display:block}
+.idea b{font-weight:500;color:var(--c)}
+.idea .ref{display:block;width:fit-content;margin-top:14px;font:500 16px/1 "Diatype Mono",monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--c);text-decoration:none;border-bottom:2px solid var(--c);padding-bottom:4px}
+.people .x{font:900 44px/1 "Ginto Nord";color:var(--c);align-self:flex-start;margin-top:calc(var(--w,150px)/2 - 22px)}
+.person .note{font:400 14px/1.2 "Diatype",sans-serif;color:var(--c);margin-top:5px}
+.idea .lbl{display:block;font:500 15px/1 "Diatype Mono",monospace;color:var(--c);text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px}
+
+/* 2x2 group grid for busy categories */
+.cat.grid2 .right{display:grid;grid-template-columns:1fr 1fr;align-content:center;gap:24px 56px}
+.cat.grid2 .group{grid-template-columns:1fr;gap:20px;align-items:start;padding:28px 0 0;border-top:2px solid var(--line)}
+.cat.grid2 .idea{font-size:23px}
+.cat.grid2 .person .nm{font-size:12.5px;overflow-wrap:normal}
+/* ---------- overview ---------- */
+.ov h2{position:absolute;left:80px;top:140px;font-size:84px}
+.ov .stats{position:absolute;right:80px;top:150px;display:flex;gap:56px;text-align:right}
+.ov .stats div{font:900 76px/1 "Ginto Nord"}
+.ov .stats span{display:block;font:400 17px/1 "Diatype Mono",monospace;color:var(--mute);text-transform:uppercase;letter-spacing:.05em;margin-top:12px}
+.ov .grid{position:absolute;left:80px;right:80px;top:310px;bottom:130px;display:grid;grid-template-columns:repeat(6,1fr);gap:28px}
+.ov .colh{font:500 18px/1.2 "Diatype Mono",monospace;text-transform:uppercase;letter-spacing:.05em;color:var(--c);border-top:3px solid var(--c);padding-top:14px;min-height:64px}
+.ov .row{display:flex;gap:14px;align-items:center;margin-top:13px}
+.ov .row .ph{--w:52px;width:52px;height:52px;outline-width:3px;outline-offset:3px;flex:none}
+.ov .row .t{font:700 15px/1.15 "Ginto Nord";text-transform:uppercase;overflow-wrap:anywhere;min-width:0}
+.ov .row .t small{display:block;font:400 15px/1.2 "Diatype Mono",monospace;text-transform:none;color:var(--mute);margin-top:4px}
+
+/* ---------- end ---------- */
+.end h1{position:absolute;left:80px;top:250px;font-size:160px;line-height:.92}
+
+/* print: one slide per page */
+@page{size:1920px 1080px;margin:0}
+@media print{
+  :root{--s:1 !important}
+  html,body{background:var(--bg)}
+  .deck{display:block;padding:0}
+  .frame{page-break-after:always;break-after:page}
+  .nav{display:none}
+  .slide::after{display:none}
+}
+.nav{position:fixed;right:18px;bottom:16px;font:400 13px/1 "Diatype Mono",monospace;color:#777;z-index:9}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <filter id="rough" x="-5%" y="-20%" width="110%" height="140%">
+    <feTurbulence type="fractalNoise" baseFrequency=".035 .5" numOctaves="3" seed="4"/>
+    <feDisplacementMap in="SourceGraphic" scale="18"/>
+  </filter>
+</svg>
+<main class="deck" id="deck"></main>
+<div class="nav" id="nav"></div>
+
+<script>
+/* ======================================================================
+   DATA — edit creators, ideas and texts here
+   ====================================================================== */
+const P = {
+  unf: {name:"Garage Unfiltered", color:"var(--magenta)"},
+  anti:{name:"Anti-Maybe Campaign", color:"var(--yellow)"}
+};
+const C = { // creators: handle -> [display name, platform, followers]
+  spiliosfl:["Spilios Floros","TT",129500],
+  xristospetrou0:["Χρήστος Πέτρου","TT",120500],
+  stella_tili:["hi i’m stella","TT",34600],
+  chara_kontochristou:["Chara Kontochristou","TT",115400],
+  zachouli:["zachouli","TT",80300],
+  pamairii:["Pamairi","TT",291200],
+  konstantivaa:["Konstantivaa","TT",378600],
+  xruselenaa:["Χρυσέλενα","TT",165200],
+  vonapartis_:["Βοναπάρτης","TT",57300],
+  gogosgorge:["Giorgakis","TT",47000],
+  rmpcertified:["RMP","IG",112000],
+  itschristsan:["Chris Tsan","TT",184500],
+  mixalis_sevasteris:["Μιχάλης Σεβαστέρης","IG",120000],
+  ksiafis:["Κώστας Σιάφης","TT",197800],
+  efthimiskalfas:["Ευθύμιος Κάλφας","TT",225400],
+  thanasis_samaras_cain:["Thanasis Samaras","IG",101000],
+  greek_vibes:["Greek Vibes","TT",349100,"Ισπανός στην Ελλάδα"],
+  konstantinadamaki:["Konstantina Adamaki","IG",130000],
+  "luben.tv":["Luben","IG",793000],
+  billbak7:["Bill Bakalis","IG",47400],
+  diaforesgram:["diaforesgram","IG",24000],
+  postidia_:["postidia_","IG",46000],
+  foititistigmh:["foititistigmi","IG",124000],
+  technokaikimwliamonogialigous:["Techno kai Kimwlia","IG",56000],
+  tokoulouri:["Το Κουλούρι","IG",38000],
+  amwrhkoukoumafka:["amwrhkoukoumafka","IG",17000]
+};
+const CATS = [
+  { t:"Street Content", s:"Taking Garage to the Streets", p:"unf", c:"var(--magenta)", st:"skate",
+    d:"Βγαίνουμε στον δρόμο και βάζουμε τον κόσμο να διαλέξει μπροστά στην κάμερα. Δεν υπάρχει χρόνος για «ίσως».",
+    g:[ {h:["spiliosfl"], i:"Street video με fun υποθετικές ερωτήσεις, στις οποίες οι συμμετέχοντες μπορούν να απαντήσουν μόνο «yes» ή «maybe»."},
+        {h:["xristospetrou0"], i:"Ο host πλησιάζει παρέες και τις καλεί να παίξουν «Never Have I Ever», με τις γεύσεις Garage στο πλάνο. Ερωτήσεις για fun εμπειρίες και night-outs: όποιος το έχει ζήσει, πίνει από το Garage του."} ] },
+  { t:"Lifestyle Content", s:"Garage in Real Life", p:"anti", c:"var(--yellow)", st:"disco",
+    d:"Το Garage μπαίνει στην καθημερινότητα των creators όπως ακριβώς είναι: οργανικά, χωρίς σενάριο διαφήμισης.",
+    g:[ {h:["stella_tili","chara_kontochristou","zachouli"], w:150, i:"Οργανική ένταξη του προϊόντος στα lifestyle vlogs τους. Στο voiceover αφηγούνται με inspiring τρόπο πώς έβγαλαν το «ίσως» και το «μπορεί» από τη ζωή τους."},
+        {h:["pamairii"], w:150, i:"Mukbang βίντεο: μεγάλες ποσότητες φαγητού on camera, που συνοδεύονται από διαφορετικές γεύσεις Garage."} ] },
+  { t:"Comedy Sketches", s:"Relatable Everyday Situations", p:"unf", c:"var(--orange)", st:"couch",
+    d:"Καταστάσεις που όλοι έχουμε ζήσει, με το Garage να κόβει το «μπορεί» στη μέση.",
+    g:[ {h:["konstantivaa","xruselenaa"], w:150, i:"Σκετς που σατιρίζουν καθημερινές καταστάσεις, με το Garage σε πρωταγωνιστικό ρόλο. Π.χ. κατεβαίνεις να πεις στην παρέα που αράζει κάτω από το σπίτι σου να κάνει ησυχία και καταλήγεις να αράζεις μαζί τους, με ένα Garage στο χέρι."},
+        {h:["itschristsan"], w:150, i:"Σκετς με «τύπους ανθρώπων»."},
+        {h:["mixalis_sevasteris","konstantinadamaki"], w:150, i:"Σκετς που σατιρίζουν όσους λένε συνέχεια «μπορεί» και «ίσως» και δεν δίνουν ποτέ μια ξεκάθαρη απάντηση."} ] },
+  { t:"Surreal Comedy", s:"Unexpected Garage Moments", p:"unf", c:"var(--cyan)", st:"cannon",
+    d:"Παράλογες ιστορίες όπου το Garage εμφανίζεται εκεί που δεν το περιμένει κανείς.",
+    g:[ {h:["vonapartis_","gogosgorge","rmpcertified"], w:180, i:"Σουρεάλ concept βίντεο-σκετς, με το Garage σε πρωταγωνιστικό ρόλο."} ] },
+  { t:"Humorous Commentary", s:"Garage Has Something to Say", p:"unf", c:"var(--lime)", st:"chainsaw",
+    d:"Rants και σχόλια με άποψη. Το Garage λέει αυτό που όλοι σκέφτονται.",
+    g:[ {h:["ksiafis","efthimiskalfas","thanasis_samaras_cain"], w:150, i:"Κωμικά rants για τους ανθρώπους που πίνουν RTDs και soft drinks."},
+        {h:["greek_vibes"], w:150, i:"Δημιουργία χιουμοριστικού βίντεο με πράγματα που συνεχίζουν να του κάνουν εντύπωση στην Ελλάδα. Ένα εξ αυτών είναι πόσες επιλογές σε RTDs υπάρχουν και ποιο είναι το δικό του αγαπημένο (Garage)."}] },
+  { t:"Social & Meme Pages", s:"Garage in the Feed", p:"anti", c:"var(--purple)", st:"bath", grid:true,
+    d:"Εκεί που σκρολάρει το κοινό μας. Memes, screenshots και σειρές που μπαίνουν στο feed σαν να ήταν πάντα εκεί.",
+    g:[ {h:["luben.tv","billbak7"], w:104, i:"Βίντεο &amp; στατικό content (με πρόσωπα ή χωρίς) στο χιούμορ του Luben, με τα προϊόντα Garage ενταγμένα οργανικά. Π.χ. top 10 με φοιτητική θεματική, με host τον Bill Bakalis, και memes."},
+        {h:["diaforesgram","postidia_"], w:104, x:1, i:"AI σειρά με πρωταγωνιστές τις γεύσεις του Garage.", r:"https://www.instagram.com/reels/Det1kN4zns2/"},
+        {h:["foititistigmh"], w:104, i:"Χιουμοριστικά screenshots και φωτογραφίες από φοιτητικά σπίτια και πάρτι που περιλαμβάνουν το Garage."},
+        {h:["technokaikimwliamonogialigous","tokoulouri","amwrhkoukoumafka"], w:104, i:"Memes και στατικό χιουμοριστικό content στο ύφος κάθε page, με τα προϊόντα Garage ενταγμένα οργανικά."} ] }
+];
+
+/* ======================================================================
+   RENDER
+   ====================================================================== */
+const fmt = n => n>=1e6 ? (n/1e6).toFixed(1).replace('.0','')+'M' : Math.round(n/100)/10+'K';
+const LOGO = 'assets/garage-logo.svg', LOGO_T = 'assets/garage-logo-tagline.svg';
+const stk = (n,css) => `<img class="sticker" src="assets/stickers/${n}.png" style="${css}" alt="">`;
+const meta = (l,r) => `<div class="meta"><span>${l}</span><span>${r}</span></div>`;
+const foot = (pg) => `<div class="foot"><span>The Bright Collective × Garage</span><span>${String(pg).padStart(2,'0')}</span></div>`;
+const url = h => C[h][1]=='TT' ? `https://www.tiktok.com/@${h}` : `https://www.instagram.com/${h}/`;
+const avatar = h => `<div class="ph"><img src="assets/creators/${h}.jpg" alt="${C[h][0]}"></div>`;
+const person = h => { const [n,pf,f,note]=C[h]; return `<a class="person" href="${url(h)}" target="_blank">${avatar(h)}<div class="nm">${n}</div>${note?`<div class="note">${note}</div>`:''}<div class="hd">@${h}</div><div class="fl"><span class="pf">${pf=='TT'?'TIKTOK':'IG'}</span>${f?fmt(f):''}</div></a>`; };
+
+const S = [];
+// 1 cover
+S.push(()=>`<section class="slide cover">
+  ${meta('<b>Creator Community</b> · Proposal','Νοέμβριος 2026')}
+  <img class="blogo" src="assets/bright-logo.svg" alt="The Bright Collective">
+  <h1>Goodbye maybe.<br><span class="brush" style="--c:var(--yellow)">Hello creators.</span></h1>
+  <div class="sub">Creators · Content · Pages — TikTok &amp; Instagram</div>
+  ${stk('chainsaw','right:120px;top:160px;width:310px;transform:rotate(8deg)')}
+  ${stk('boa','right:470px;top:150px;width:170px;transform:rotate(-10deg)')}
+</section>`);
+// 2 asks
+S.push(()=>`<section class="slide asks">
+  ${meta('<b>Το brief</b>','01 / Τι μας ζητήσατε')}
+  <h2>Τι μας <span class="brush" style="--c:var(--magenta)">ζητήσατε</span></h2>
+  <div class="cols">
+    <div class="col" style="--c:var(--magenta)"><div class="n">01</div><h3>Creator Community</h3><p>Creator personas σε Instagram &amp; TikTok, στο brand DNA του Garage και στους Spirited Mavericks (18–34). Shortlist creators / ambassadors με βάρος στο TikTok.</p></div>
+    <div class="col" style="--c:var(--yellow)"><div class="n">02</div><h3>Content Creation</h3><p>Concepts και κατευθύνσεις περιεχομένου για τους creators, πάνω στο «Goodbye Maybe, Hello Life».</p></div>
+    <div class="col" style="--c:var(--purple)"><div class="n">03</div><h3>IG &amp; TikTok Pages</h3><p>Συνεργασίες με established pages που ήδη μιλάνε στο κοινό μας.</p></div>
+  </div>
+  ${stk('bottles','right:120px;top:140px;width:150px;transform:rotate(8deg)')}
+  ${foot(2)}
+</section>`);
+// 3 ecosystem
+S.push(()=>{
+  const li = p => CATS.map((c,i)=>c.p==p?`<li><span>${String(i+1).padStart(2,'0')}</span>${c.t}</li>`:'').join('');
+  return `<section class="slide eco">
+  ${meta('<b>The Content Ecosystem</b>','2 Pillars · 6 Formats')}
+  <h2>The Content <span class="brush" style="--c:var(--yellow)">Ecosystem</span></h2>
+  <div class="lead">Δύο pillars, έξι τρόποι να πούμε «ναι»</div>
+  <div class="pillars">
+    <div class="pillar" style="--c:var(--magenta)"><div class="k">Pillar 01</div><h3>Garage<br>Unfiltered</h3><p>Edgy, entertainment-led και activation-driven περιεχόμενο.</p><ul>${li('unf')}</ul></div>
+    <div class="pillar" style="--c:var(--yellow)"><div class="k">Pillar 02</div><h3>Anti-Maybe<br>Campaign</h3><p>Πιο φυσικό, lifestyle-driven περιεχόμενο με οργανική παρουσία του προϊόντος.</p><ul>${li('anti')}</ul></div>
+  </div>
+  ${stk('karate','right:120px;top:130px;width:120px;transform:rotate(-6deg)')}
+  ${foot(3)}
+</section>`});
+// 4–9 categories
+CATS.forEach((c,i)=>S.push(pg=>{
+  const groups = c.g.map(g=>`<div class="group" style="--w:${g.w||150}px">
+      <div class="people">${g.h.map(person).join(g.x?'<span class="x">×</span>':'')}</div>
+      <div class="idea">${g.i?`<span class="lbl">Η ιδέα</span>${g.i}`:''}${g.r?`<a class="ref" href="${g.r}" target="_blank">Reference ↗</a>`:''}</div>
+    </div>`).join('');
+  return `<section class="slide cat${c.grid?' grid2':''}" style="--c:${c.c}">
+  ${meta(`<b>${String(i+1).padStart(2,'0')} · ${c.t}</b>`, P[c.p].name)}
+  <div class="left">
+    <div class="num">${String(i+1).padStart(2,'0')}</div>
+    <h2>${c.t}</h2>
+    <div class="subt">${c.s}</div>
+    <p class="desc">${c.d}</p>
+    <span class="tag" style="color:${P[c.p].color}"><i></i>${P[c.p].name}</span>
+  </div>
+  <div class="right">${groups}</div>
+  ${stk(c.st,'left:470px;bottom:150px;width:180px;transform:rotate(-8deg)')}
+  ${foot(pg)}
+</section>`}));
+// 10 overview
+S.push(pg=>{
+  const all = CATS.flatMap(c=>c.g.flatMap(g=>g.h));
+  const reach = all.reduce((a,h)=>a+(C[h][2]||0),0);
+  const tt = all.filter(h=>C[h][1]=='TT').length;
+  const cols = CATS.map((c,i)=>`<div style="--c:${c.c}"><div class="colh">${String(i+1).padStart(2,'0')}<br>${c.t}</div>
+     ${c.g.flatMap(g=>g.h).map(h=>`<a class="row" href="${url(h)}" target="_blank">${avatar(h)}<div class="t">${C[h][0]}<small>${C[h][1]=='TT'?'TikTok':'IG'}${C[h][2]?' · '+fmt(C[h][2]):''}</small></div></a>`).join('')}</div>`).join('');
+  return `<section class="slide ov">
+  ${meta('<b>Η λίστα με μια ματιά</b>','Creators &amp; Pages')}
+  <h2>Το <span class="brush" style="--c:var(--magenta)">roster</span></h2>
+  <div class="stats"><div>${all.length}<span>Creators &amp; pages</span></div><div>${tt}<span>Στο TikTok</span></div><div>${fmt(reach)}<span>Συνολικοί followers</span></div></div>
+  <div class="grid">${cols}</div>
+  ${foot(pg)}
+</section>`});
+// 11 end
+S.push(()=>`<section class="slide end">
+  <h1>Goodbye<br>maybe.<br><span class="brush" style="--c:var(--yellow)">Hello life.</span></h1>
+  <img class="blogo" src="assets/bright-logo.svg" alt="The Bright Collective">
+  ${stk('furcoat','right:150px;bottom:130px;width:320px;transform:rotate(6deg)')}
+  ${stk('x-swirl','right:600px;bottom:120px;width:160px;transform:rotate(-10deg)')}
+  <div class="foot"><span>The Bright Collective × Garage</span><span>Thank you</span></div>
+</section>`);
+
+const deck = document.getElementById('deck');
+deck.innerHTML = S.map((f,i)=>`<div class="frame" id="s${i+1}">${f(i+1)}</div>`).join('');
+
+function fit(){ const s=Math.min(innerWidth/1920, innerHeight/1080)*0.96; document.documentElement.style.setProperty('--s', s); }
+addEventListener('resize',fit); fit();
+addEventListener('beforeprint',()=>document.documentElement.style.setProperty('--s',1));
+addEventListener('afterprint',fit);
+
+// keyboard nav
+const frames=[...document.querySelectorAll('.frame')];
+const cur=()=>{let b=0,d=1e9;frames.forEach((f,i)=>{const t=Math.abs(f.getBoundingClientRect().top);if(t<d){d=t;b=i}});return b};
+addEventListener('keydown',e=>{
+  if(['ArrowDown','ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();frames[Math.min(cur()+1,frames.length-1)].scrollIntoView({behavior:'smooth',block:'center'})}
+  if(['ArrowUp','ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();frames[Math.max(cur()-1,0)].scrollIntoView({behavior:'smooth',block:'center'})}
+});
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.textContent=(cur()+1)+' / '+frames.length,{passive:true});
+nav.textContent='1 / '+frames.length;
+</script>
+</body>
+</html>
