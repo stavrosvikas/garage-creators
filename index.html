@@ -101,6 +101,41 @@ a.person{display:block}
 .cat.grid2 .group{grid-template-columns:1fr;gap:20px;align-items:start;padding:28px 0 0;border-top:2px solid var(--line)}
 .cat.grid2 .idea{font-size:23px}
 .cat.grid2 .person .nm{font-size:12.5px;overflow-wrap:normal}
+/* ---------- hub: brand in the centre, pillars and formats around it ---------- */
+.hub svg.wires{position:absolute;inset:0;width:1920px;height:1080px}
+.hub .core{position:absolute;left:960px;top:560px;width:360px;height:360px;transform:translate(-50%,-50%);border-radius:50%;background:#141414;border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 18px rgba(255,233,0,.08),0 0 0 40px rgba(255,233,0,.04)}
+.hub .core img{width:290px}
+.hub .pl{position:absolute;top:150px;font:500 20px/1.3 "Diatype Mono",monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--c)}
+.hub .pl b{display:block;font:900 46px/1 "Ginto Nord";letter-spacing:-.01em;margin-top:8px}
+.hub .node{position:absolute;transform:translate(-50%,-50%);width:330px;padding:18px 26px 16px;border:3px solid var(--c);border-radius:22px;background:#0f0f0f}
+.hub .node .n{font:500 17px/1 "Diatype Mono",monospace;color:var(--c);letter-spacing:.06em;text-transform:uppercase}
+.hub .node h3{font-size:30px;line-height:1;margin-top:10px}
+.hub .node .s{font:400 16px/1.2 "Diatype Mono",monospace;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;margin-top:10px}
+.hub .node.bright{border-style:dashed;width:380px}
+/* ---------- timeline ---------- */
+.tl h2{position:absolute;left:80px;top:140px;font-size:84px}
+.tl .lead{position:absolute;left:84px;top:245px;font:400 22px/1 "Diatype Mono",monospace;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.tl .chart{position:absolute;left:80px;right:80px;top:330px;height:330px;display:grid;grid-template-columns:repeat(11,1fr);gap:14px;align-items:end}
+.tl .season{position:absolute;top:300px;height:420px;border-radius:22px;background:rgba(255,233,0,.07);border:3px solid var(--yellow)}
+.tl .season .brush{position:absolute;left:24px;top:-30px;font:900 34px/1 "Ginto Nord";text-transform:uppercase}
+.tl .bar{border-radius:10px 10px 0 0;background:var(--c);opacity:.95}
+.tl .months{position:absolute;left:80px;right:80px;top:678px;display:grid;grid-template-columns:repeat(11,1fr);gap:14px;font:500 18px/1 "Diatype Mono",monospace;text-align:center;letter-spacing:.04em}
+.tl .months span{color:var(--c)}
+.tl .months small{display:block;color:var(--mute);font-size:14px;margin-top:6px}
+.tl .phases{position:absolute;left:80px;right:80px;top:760px;display:grid;grid-template-columns:1fr 1fr 1.5fr 1fr 1fr;gap:28px}
+.tl .ph2{border-top:4px solid var(--c);padding-top:16px}
+.tl .ph2 .w{font:500 16px/1 "Diatype Mono",monospace;color:var(--c);text-transform:uppercase;letter-spacing:.06em}
+.tl .ph2 h3{font-size:26px;margin:10px 0 10px;line-height:1}
+.tl .ph2 p{font-size:19px;line-height:1.35;color:#d8d3c9}
+/* ---------- in-house (memes & short content) ---------- */
+.inh .right{gap:0}
+.inh .blk{display:grid;grid-template-columns:200px 1fr;gap:36px;align-items:baseline;padding:34px 0;border-top:2px solid var(--line)}
+.inh .blk:first-child{border-top:0}
+.inh .blk .lbl{font:500 18px/1.2 "Diatype Mono",monospace;color:var(--c);text-transform:uppercase;letter-spacing:.08em}
+.inh .blk p{font-size:28px;line-height:1.38;color:#e9e4da;max-width:760px}
+.inh .blk .big{font:900 64px/1 "Ginto Nord";color:var(--ink)}
+.inh .blk .big small{font:400 22px/1 "Diatype Mono",monospace;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;margin-left:14px}
+.inh .blogo-s{width:190px;margin-top:34px}
 /* ---------- overview ---------- */
 .ov h2{position:absolute;left:80px;top:140px;font-size:84px}
 .ov .stats{position:absolute;right:80px;top:150px;display:flex;gap:56px;text-align:right}
@@ -252,7 +287,26 @@ S.push(()=>{
   ${stk('karate','right:120px;top:130px;width:120px;transform:rotate(-6deg)')}
   ${foot(3)}
 </section>`});
-// 4–9 categories
+// 4 hub: Garage in the centre, every format around it in a circle (30/11, no pillar names)
+S.push(pg=>{
+  const CX=960, CY=560;
+  // index in CATS -> position: Unfiltered on the left, Anti-Maybe on the right
+  // seven nodes evenly on an ellipse, clockwise from the left; Made by Bright at the bottom
+  const RX=640, RY=330, ang = k => (90 + 102.86 + k*360/7) * Math.PI/180;
+  const spot = k => [Math.round(CX + RX*Math.cos(ang(k))), Math.round(CY + RY*Math.sin(ang(k)))];
+  const nodes = CATS.map((c,i)=>{ const [x,y]=spot(i); const n=c.g.flatMap(g=>g.h).length;
+    return {x,y,c:c.c,html:`<div class="node" style="left:${x}px;top:${y}px;--c:${c.c}"><div class="n">${String(i+1).padStart(2,'0')}</div><h3>${c.t}</h3><div class="s">${n} ${i==5?'pages &amp; creators':'creators'}</div></div>`}; });
+  const [bx,by]=spot(6);
+  nodes.push({x:bx,y:by,c:'var(--ink)',dash:1,html:`<div class="node bright" style="left:${bx}px;top:${by}px;--c:var(--ink)"><div class="n">+ Made by Bright</div><h3>Memes &amp; Short Content</h3><div class="s">~8 κομμάτια τον μήνα</div></div>`});
+  const wires = nodes.map(n=>`<line x1="${CX}" y1="${CY}" x2="${n.x}" y2="${n.y}" stroke="${n.c}" stroke-width="3" ${n.dash?'stroke-dasharray="10 10"':''} opacity=".85"/>`).join('');
+  return `<section class="slide hub">
+  ${meta('<b>Garage στο κέντρο</b>','6 Formats + Bright')}
+  <svg class="wires" viewBox="0 0 1920 1080">${wires}</svg>
+  <div class="core"><img src="${LOGO}" alt="Garage"></div>
+  ${nodes.map(n=>n.html).join('')}
+  ${foot(pg)}
+</section>`});
+// 5–10 categories
 CATS.forEach((c,i)=>S.push(pg=>{
   const groups = c.g.map(g=>`<div class="group" style="--w:${g.w||150}px">
       <div class="people">${g.h.map(person).join(g.x?'<span class="x">×</span>':'')}</div>
@@ -271,7 +325,25 @@ CATS.forEach((c,i)=>S.push(pg=>{
   ${stk(c.st,'left:470px;bottom:150px;width:180px;transform:rotate(-8deg)')}
   ${foot(pg)}
 </section>`}));
-// 10 overview
+// 10 in-house: memes & short content made by the Bright team (30/11)
+S.push(pg=>`<section class="slide cat inh" style="--c:var(--yellow)">
+  ${meta('<b>Made by Bright</b>','Memes &amp; Short Content')}
+  <div class="left">
+    <div class="num">+</div>
+    <h2>Memes &amp; Short Content</h2>
+    <div class="subt">Made in-house</div>
+    <p class="desc">Δίπλα στους creators, η ομάδα μας φτιάχνει memes και short content για το Garage, στη γλώσσα του feed και με τα personified bottles του campaign.</p>
+    <img class="blogo-s" src="assets/bright-logo.svg" alt="The Bright Collective">
+  </div>
+  <div class="right">
+    <div class="blk"><span class="lbl">Τι</span><p>Memes, στατικά posts και σύντομα βίντεο πάνω σε ό,τι συζητιέται, με το «Goodbye Maybe, Hello Life» σε κάθε κομμάτι.</p></div>
+    <div class="blk"><span class="lbl">Πόσο</span><div class="big">~8<small>κομμάτια τον μήνα, περισσότερα στο season</small></div></div>
+    <div class="blk"><span class="lbl">Πώς</span><p>Ιδέα, design, μοντάζ ή AI από την ομάδα μας. Έλεγχος με τους κανόνες υπεύθυνης επικοινωνίας αλκοόλ πριν από κάθε έγκριση του Garage.</p></div>
+  </div>
+  ${stk('bubbles','left:470px;bottom:150px;width:180px;transform:rotate(-8deg)')}
+  ${foot(pg)}
+</section>`);
+// 11 overview
 S.push(pg=>{
   const all = CATS.flatMap(c=>c.g.flatMap(g=>g.h));
   const reach = all.reduce((a,h)=>a+(C[h][2]||0),0);
@@ -285,7 +357,32 @@ S.push(pg=>{
   <div class="grid">${cols}</div>
   ${foot(pg)}
 </section>`});
-// 11 end
+// timeline: the client's launch plan (their deck p.61): set-up Mar 2027, content Apr – Dec, season Jun – Sep, review Jan 2028 (30/11)
+S.push(pg=>{
+  const PH = [ // key, months, title, text, colour
+    ['setup','Μάρτιος','Στήσιμο','Playbook, casting, συμβόλαια και welcome kits, πριν το προϊόν βγει στην αγορά.','var(--magenta)'],
+    ['build','Απρίλιος – Μάιος','Always-on','Το Garage στα ράφια, όλα τα formats ξεκινούν σε σταθερό ρυθμό.','var(--cyan)'],
+    ['season','Ιούνιος – Σεπτέμβριος','The Season','Η μεγάλη ένταση, μαζί με το hero film και τα creator spin-offs. Street σε παραλίες και νησιά.','var(--yellow)'],
+    ['on','Οκτώβριος – Δεκέμβριος','Always-on','Πιο χαμηλός ρυθμός, με ανέβασμα στις γιορτές.','var(--purple)'],
+    ['review','Ιανουάριος 2028','Απολογισμός','Report της χρονιάς και πλάνο για τη δεύτερη.','var(--lime)']
+  ];
+  const col = Object.fromEntries(PH.map(p=>[p[0],p[4]]));
+  const M = [ // month, year, phase, intensity 1–5
+    ['ΜΑΡ','27','setup',1],['ΑΠΡ','','build',3],['ΜΑΪ','','build',3],['ΙΟΥΝ','','season',5],['ΙΟΥΛ','','season',5],
+    ['ΑΥΓ','','season',5],['ΣΕΠ','','season',4],['ΟΚΤ','','on',2],['ΝΟΕ','','on',2],['ΔΕΚ','','on',3],['ΙΑΝ','28','review',1]];
+  // season box over June – September (columns 4–7 of 11, gap 14px, width 1760px)
+  const NC = M.length, cw = (1760 - (NC-1)*14)/NC, sx = 80 + 3*(cw+14) - 6, sw = 4*cw + 3*14 + 12;
+  return `<section class="slide tl">
+  ${meta('<b>Timeline</b>','Μάρτιος 2027 – Ιανουάριος 2028')}
+  <h2>Η <span class="brush" style="--c:var(--yellow)">χρονιά</span></h2>
+  <div class="lead">Πάνω στο launch plan του Garage, με το βάρος στο καλοκαίρι</div>
+  <div class="season" style="left:${sx}px;width:${sw}px"><span class="brush" style="--c:var(--yellow)">The Season</span></div>
+  <div class="chart">${M.map(m=>`<div class="bar" style="--c:${col[m[2]]};height:${m[3]*20}%"></div>`).join('')}</div>
+  <div class="months">${M.map(m=>`<span style="--c:${col[m[2]]}">${m[0]}${m[1]?`<small>${m[1]}</small>`:''}</span>`).join('')}</div>
+  <div class="phases">${PH.map(p=>`<div class="ph2" style="--c:${p[4]}"><div class="w">${p[1]}</div><h3>${p[2]}</h3><p>${p[3]}</p></div>`).join('')}</div>
+  ${foot(pg)}
+</section>`});
+// end
 S.push(()=>`<section class="slide end">
   <h1>Goodbye<br>maybe.<br><span class="brush" style="--c:var(--yellow)">Hello life.</span></h1>
   <img class="blogo" src="assets/bright-logo.svg" alt="The Bright Collective">
