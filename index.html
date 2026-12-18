@@ -16,7 +16,7 @@
 
 :root{
   --bg:#0a0a0a; --ink:#f4f1ea; --mute:#8d8a84; --line:#2a2a2a;
-  --yellow:#ffe900; --magenta:#ff2e93; --orange:#ff7a1a; --cyan:#27d3ff; --lime:#b8f000; --purple:#9b5cff;
+  --yellow:#ffe900; --magenta:#ff2e93; --orange:#ff7a1a; --cyan:#27d3ff; --lime:#b8f000; --purple:#9b5cff; --red:#ff4b3e;
   --s:1;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -60,12 +60,12 @@ h1,h2,h3{font-family:"Ginto Nord",sans-serif;font-weight:900;text-transform:uppe
 /* ---------- ecosystem ---------- */
 .eco h2{position:absolute;left:80px;top:150px;font-size:80px}
 .eco .lead{position:absolute;left:84px;top:270px;font:400 24px/1 "Diatype Mono",monospace;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
-.eco .pillars{position:absolute;left:80px;right:80px;top:330px;bottom:140px;display:grid;grid-template-columns:1fr 1fr;gap:40px}
-.pillar{border:3px solid var(--c);border-radius:28px;padding:44px 48px;position:relative;display:flex;flex-direction:column}
+.eco .pillars{position:absolute;left:80px;right:80px;top:330px;bottom:140px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:28px 40px}
+.pillar{border:3px solid var(--c);border-radius:28px;padding:30px 40px;position:relative;display:flex;flex-direction:column}
 .pillar .k{font:500 20px/1 "Diatype Mono",monospace;color:var(--c);text-transform:uppercase;letter-spacing:.06em}
-.pillar h3{font-size:70px;margin:22px 0 22px;color:var(--c)}
-.pillar p{font-size:28px;line-height:1.35;max-width:640px}
-.pillar ul{list-style:none;margin-top:auto;display:flex;flex-direction:column;gap:12px}
+.pillar h3{font-size:48px;margin:14px 0 12px;color:var(--c)}
+.pillar p{font-size:23px;line-height:1.35;max-width:760px}
+.pillar ul{list-style:none;margin-top:auto;display:flex;flex-wrap:wrap;gap:10px 34px}
 .pillar li{font:500 22px/1 "Diatype Mono",monospace;text-transform:uppercase;letter-spacing:.04em;display:flex;gap:16px;align-items:baseline}
 .pillar li span{color:var(--c);width:40px}
 
@@ -101,6 +101,12 @@ a.person{display:block}
 .cat.grid2 .right{display:grid;grid-template-columns:1fr 1fr;align-content:center;gap:24px 56px}
 .cat.grid2 .group{grid-template-columns:1fr;gap:20px;align-items:start;padding:28px 0 0;border-top:2px solid var(--line)}
 .cat.grid2 .idea{font-size:23px}
+.cat.grid2 .group:not(:has(.people)){gap:0}
+.cat.stack .right{gap:10px}
+.cat.stack .group{grid-template-columns:1fr;gap:26px;padding:22px 0}
+.cat.stack .people{flex-wrap:wrap;gap:24px 28px}
+.cat.stack .idea{max-width:1000px;font-size:24px}
+.group:not(:has(.people)){grid-template-columns:1fr}
 .cat.grid2 .person .nm{font-size:12.5px;overflow-wrap:normal}
 /* ---------- hub: brand in the centre, pillars and formats around it ---------- */
 .hub svg.wires{position:absolute;inset:0;width:1920px;height:1080px}
@@ -144,7 +150,10 @@ a.person{display:block}
 .ov .stats{position:absolute;right:80px;top:150px;display:flex;gap:56px;text-align:right}
 .ov .stats div{font:900 76px/1 "Ginto Nord"}
 .ov .stats span{display:block;font:400 17px/1 "Diatype Mono",monospace;color:var(--mute);text-transform:uppercase;letter-spacing:.05em;margin-top:12px}
-.ov .grid{position:absolute;left:80px;right:80px;top:310px;bottom:130px;display:grid;grid-template-columns:repeat(6,1fr);gap:28px}
+.ov .grid{position:absolute;left:80px;right:80px;top:310px;bottom:130px;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:24px}
+.ov .grid > .two{grid-column:span 2}
+.ov .grid > .two .rows{columns:2;column-gap:24px}
+.ov .rows .row{break-inside:avoid}
 .ov .colh{font:500 18px/1.2 "Diatype Mono",monospace;text-transform:uppercase;letter-spacing:.05em;color:var(--c);border-top:3px solid var(--c);padding-top:14px;min-height:64px}
 .ov .row{display:flex;gap:14px;align-items:center;margin-top:13px}
 .ov .row .ph{--w:52px;width:52px;height:52px;outline-width:3px;outline-offset:3px;flex:none}
@@ -183,7 +192,9 @@ a.person{display:block}
    ====================================================================== */
 const P = {
   unf: {name:"Garage Unfiltered", color:"var(--magenta)"},
-  anti:{name:"Anti-Maybe Campaign", color:"var(--yellow)"}
+  anti:{name:"Anti-Maybe Campaign", color:"var(--yellow)"},
+  gaming:{name:"Gaming", color:"var(--cyan)"},
+  music:{name:"Music", color:"var(--lime)"}
 };
 const C = { // creators: handle -> [display name, platform, followers]
   spiliosfl:["Spilios Floros","TT",129500],
@@ -191,7 +202,6 @@ const C = { // creators: handle -> [display name, platform, followers]
   stella_tili:["hi i’m stella","TT",34600],
   chara_kontochristou:["Chara Kontochristou","TT",115400],
   zachouli:["zachouli","TT",80300],
-  pamairii:["Pamairi","TT",291200],
   konstantivaa:["Konstantivaa","TT",378600],
   xruselenaa:["Χρυσέλενα","TT",165200],
   vonapartis_:["Βοναπάρτης","TT",57300],
@@ -211,7 +221,19 @@ const C = { // creators: handle -> [display name, platform, followers]
   foititistigmh:["foititistigmi","IG",124000],
   technokaikimwliamonogialigous:["Techno kai Kimwlia","IG",56000],
   tokoulouri:["Το Κουλούρι","IG",38000],
-  amwrhkoukoumafka:["amwrhkoukoumafka","IG",17000]
+  amwrhkoukoumafka:["amwrhkoukoumafka","IG",17000],
+  // gaming (YouTube subscribers, 18/12/2026)
+  LegitGamingGR:["LegitGaming","YT",488000],
+  ItsOnlySkillz:["ItsOnlySkillz","YT",863000],
+  Alekkun:["Alekkun","YT",561000],
+  GemiFrap:["GemiFrap","YT",217000],
+  Animentary:["Animentary","YT",50300],
+  KakosXamos:["Kakos Xamos","YT",174000],
+  // music
+  dj_kakou:["DJ KaKou","IG",20000],
+  dayanamusicc:["Dayana Music","TT",11400],
+  dimitrisvayenas:["Vayenas","TT",18200],
+  tzikos03:["Tzikos","TT",6316]
 };
 const CATS = [
   { t:"Street Content", s:"Taking Garage to the Streets", p:"unf", c:"var(--magenta)", st:"skate",
@@ -220,26 +242,33 @@ const CATS = [
         {h:["xristospetrou0"], i:"Ο host πλησιάζει παρέες και τις καλεί να παίξουν «Never Have I Ever», με τις γεύσεις Garage στο πλάνο. Ερωτήσεις για fun εμπειρίες και night-outs: όποιος το έχει ζήσει, πίνει από το Garage του."} ] },
   { t:"Lifestyle Content", s:"Garage in Real Life", p:"anti", c:"var(--yellow)", st:"disco",
     d:"Το Garage μπαίνει στην καθημερινότητα των creators όπως ακριβώς είναι: οργανικά, χωρίς σενάριο διαφήμισης.",
-    g:[ {h:["stella_tili","chara_kontochristou","zachouli"], w:150, i:"Οργανική ένταξη του προϊόντος στα lifestyle vlogs τους. Στο voiceover αφηγούνται με inspiring τρόπο πώς έβγαλαν το «ίσως» και το «μπορεί» από τη ζωή τους."},
-        {h:["pamairii"], w:150, i:"Mukbang βίντεο: μεγάλες ποσότητες φαγητού on camera, που συνοδεύονται από διαφορετικές γεύσεις Garage."} ] },
-  { t:"Comedy Sketches", s:"Relatable Everyday Situations", p:"unf", c:"var(--orange)", st:"couch",
+    g:[ {h:["stella_tili","chara_kontochristou","zachouli"], w:150, i:"Οργανική ένταξη του προϊόντος στα lifestyle vlogs τους. Στο voiceover αφηγούνται με inspiring τρόπο πώς έβγαλαν το «ίσως» και το «μπορεί» από τη ζωή τους."} ] },
+  { t:"Comedy Sketches", s:"Relatable Everyday Situations", p:"unf", c:"var(--orange)", st:"couch", stack:true, cols:6,
     d:"Καταστάσεις που όλοι έχουμε ζήσει, με το Garage να κόβει το «μπορεί» στη μέση.",
-    g:[ {h:["konstantivaa","xruselenaa"], w:150, i:"Σκετς που σατιρίζουν καθημερινές καταστάσεις, με το Garage σε πρωταγωνιστικό ρόλο. Π.χ. κατεβαίνεις να πεις στην παρέα που αράζει κάτω από το σπίτι σου να κάνει ησυχία και καταλήγεις να αράζεις μαζί τους, με ένα Garage στο χέρι."},
-        {h:["itschristsan"], w:150, i:"Σκετς με «τύπους ανθρώπων»."},
-        {h:["mixalis_sevasteris","konstantinadamaki"], w:150, i:"Σκετς που σατιρίζουν όσους λένε συνέχεια «μπορεί» και «ίσως» και δεν δίνουν ποτέ μια ξεκάθαρη απάντηση."} ] },
-  { t:"Surreal Comedy", s:"Unexpected Garage Moments", p:"unf", c:"var(--cyan)", st:"cannon",
-    d:"Παράλογες ιστορίες όπου το Garage εμφανίζεται εκεί που δεν το περιμένει κανείς.",
-    g:[ {h:["vonapartis_","gogosgorge","rmpcertified"], w:180, i:"Σουρεάλ concept βίντεο-σκετς, με το Garage σε πρωταγωνιστικό ρόλο."} ] },
-  { t:"Humorous Commentary", s:"Garage Has Something to Say", p:"unf", c:"var(--lime)", st:"chainsaw",
-    d:"Rants και σχόλια με άποψη. Το Garage λέει αυτό που όλοι σκέφτονται.",
-    g:[ {h:["ksiafis","efthimiskalfas","thanasis_samaras_cain"], w:150, i:"Κωμικά rants για τους ανθρώπους που πίνουν RTDs και soft drinks."},
-        {h:["greek_vibes"], w:150, i:"Δημιουργία χιουμοριστικού βίντεο με πράγματα που συνεχίζουν να του κάνουν εντύπωση στην Ελλάδα. Ένα εξ αυτών είναι πόσες επιλογές σε RTDs υπάρχουν και ποιο είναι το δικό του αγαπημένο (Garage)."}] },
-  { t:"Social & Meme Pages", s:"Garage in the Feed", p:"anti", c:"var(--purple)", st:"bath", grid:true,
+    g:[ {h:["konstantivaa","xruselenaa","itschristsan","mixalis_sevasteris","konstantinadamaki","vonapartis_","gogosgorge","rmpcertified","ksiafis","efthimiskalfas","thanasis_samaras_cain","greek_vibes"], w:92,
+         i:"Δημιουργούμε μια σειρά χιουμοριστικών βίντεο με διαφορετικές περσόνες και κοινό θεματικό άξονα: τη σάτιρα καθημερινών καταστάσεων στις οποίες κυριαρχούν εκνευριστικά το «ίσως» και το «μπορεί».<br>Εστιάζουμε στη γνώριμη συνθήκη της οργάνωσης μιας εξόδου με την παρέα, όπου άλλοι αδυνατούν να αποφασίσουν <b>πού</b> θα πάνε και άλλοι <b>αν</b> θα έρθουν εξαρχής."} ] },
+  { t:"Gaming", s:"Creator integrations · On-site content", p:"gaming", c:"var(--cyan)", st:"cannon", stack:true,
+    d:"Το Garage μπαίνει στα streams των gaming creators και στο Gameathlon.",
+    g:[ {h:["LegitGamingGR","ItsOnlySkillz","Alekkun","GemiFrap","Animentary","KakosXamos"], w:110,
+         i:"<b>Creator integrations</b><br>Συνεργαζόμαστε με gaming influencers για την οργανική ενσωμάτωση του Garage στα streams τους, σε δύο επίπεδα:<br><b>Product placement:</b> φυσική παρουσία του προϊόντος στο gaming setup και στο πλάνο του creator.<br><b>Branded assets:</b> δημιουργία custom γραφικών, transitions και animations που ενσωματώνονται στη ροή του stream, αξιοποιώντας την οπτική ταυτότητα του Garage."},
+        {h:[], i:"<b>On-site content</b><br>Παραγωγή street interviews και διαδραστικού περιεχομένου στο <b>Gameathlon</b>."} ] },
+  { t:"Music", s:"Garage After Dark", p:"music", c:"var(--lime)", st:"dj", grid:true,
+    d:"Nightlife, techno πάρτι και DJs, με το Garage μέσα στη βραδιά.",
+    g:[ {h:[], i:"<b>Garage After Dark</b><br>Vlogs από το αθηναϊκό nightlife, στα οποία εντάσσεται οργανικά η κατανάλωση Garage."},
+        {h:[], i:"<b>Street interviews &amp; challenges</b> σε techno πάρτυ.<br>Πχ. <b>«Θάρρος ή Αλήθεια;»</b>."},
+        {h:["dj_kakou","dayanamusicc","dimitrisvayenas","tzikos03"], w:88, i:"Συνεργαζόμαστε με <b>DJs και μουσικούς creators</b>, ενσωματώνοντας το Garage στην καθιερωμένη αισθητική και δημιουργική τους διαδικασία μέσα από product placement και branded οπτικά στοιχεία."},
+        {h:[], i:"<b>DJ Garage Challenge: “Guess the Crowd”</b><br>Δείχνουμε σε DJs βίντεο ανθρώπων που χορεύουν, χωρίς να ακούγεται η μουσική. Καλούνται να μαντέψουν ποιο κομμάτι παίζει ή να βρουν ένα τραγούδι που ταιριάζει απόλυτα στις κινήσεις τους.<br>Μπροστά τους, κατά τη διάρκεια του challenge, έχουν ένα Garage. Στόχος είναι να το πιουν όλο, όσο πιο γρήγορα γίνεται. Όταν μαντεύουν σωστά το είδος μουσικής, πίνουν μια γουλιά. Όταν μαντεύουν λάθος, προχωράνε απλώς στο επόμενο βίντεο."} ] },
+  { t:"Social & Meme Pages", s:"Garage in the Feed", p:"anti", c:"var(--purple)", st:"bath", grid:true, u:"pages &amp; creators",
     d:"Εκεί που σκρολάρει το κοινό μας. Memes, screenshots και σειρές που μπαίνουν στο feed σαν να ήταν πάντα εκεί.",
+    g:[ {h:["diaforesgram","postidia_"], w:98, x:1, i:"AI σειρά με πρωταγωνιστές τις γεύσεις του Garage.", r:"https://www.instagram.com/reels/Det1kN4zns2/"},
+        {h:["foititistigmh"], w:98, i:"Χιουμοριστικά screenshots και φωτογραφίες από φοιτητικά σπίτια και πάρτι που περιλαμβάνουν το Garage."},
+        {h:["technokaikimwliamonogialigous","tokoulouri","amwrhkoukoumafka"], w:98, i:"Memes και στατικό χιουμοριστικό content στο ύφος κάθε page, με τα προϊόντα Garage ενταγμένα οργανικά."} ] },
+  { t:"Luben", s:"Luben &amp; Ladbible style εκπομπές", p:"anti", c:"var(--red)", st:"x-fire", grid:true, u:"page &amp; host",
+    d:"Προσαρμόζουμε viral κόνσεπτ ξένων εκπομπών.",
     g:[ {h:["luben.tv","billbak7"], w:104, i:"Βίντεο &amp; στατικό content (με πρόσωπα ή χωρίς) στο χιούμορ του Luben, με τα προϊόντα Garage ενταγμένα οργανικά. Π.χ. top 10 με φοιτητική θεματική, με host τον Bill Bakalis, και memes."},
-        {h:["diaforesgram","postidia_"], w:104, x:1, i:"AI σειρά με πρωταγωνιστές τις γεύσεις του Garage.", r:"https://www.instagram.com/reels/Det1kN4zns2/"},
-        {h:["foititistigmh"], w:104, i:"Χιουμοριστικά screenshots και φωτογραφίες από φοιτητικά σπίτια και πάρτι που περιλαμβάνουν το Garage."},
-        {h:["technokaikimwliamonogialigous","tokoulouri","amwrhkoukoumafka"], w:104, i:"Memes και στατικό χιουμοριστικό content στο ύφος κάθε page, με τα προϊόντα Garage ενταγμένα οργανικά."} ] }
+        {h:[], i:"<b>Agree to Disagree</b><br>Σε κάθε επεισόδιο, δύο καλεσμένοι με διαφορετικές απόψεις αντιπαρατίθενται γύρω από επίκαιρα ή διαχρονικά διχαστικά θέματα. Το Garage αντικαθιστά το νερό του πρωτότυπου format, με τους συμμετέχοντες να μετακινούν τη συσκευασία τους κατά μήκος της κλίμακας <b><i>«Συμφωνώ-Διαφωνώ»</i></b>, ανάλογα με τη θέση τους.", r:"https://www.youtube.com/watch?v=m0CggGCdgAg"},
+        {h:[], i:"<b>6 vs 1</b><br>Ένα ήδη πολύ αναγνωρίσιμο και viral κόνσεπτ: 4 άνθρωποι που μοιράζονται ένα κοινό γνώρισμα και 1 που προσποιείται (impostor). Στόχος του impostor είναι να παραμείνει στο παιχνίδι μέχρι το τέλος χωρίς να αποκαλυφθεί, ενώ οι υπόλοιποι καλούνται να τον εντοπίσουν και να τον αποκλείσουν.", r:"https://www.youtube.com/watch?v=6iNEruSxWVg"},
+        {h:[], i:"Το στούντιο διαμορφώνεται με βάση την οπτική ταυτότητα του Garage, ενώ το προϊόν εντάσσεται φυσικά στο περιεχόμενο μέσα από την παρουσία του στα χέρια των συμμετεχόντων, καθ’ όλη τη διάρκεια του παιχνιδιού."} ] }
 ];
 
 /* ======================================================================
@@ -250,9 +279,10 @@ const LOGO = 'assets/garage-logo.svg', LOGO_T = 'assets/garage-logo-tagline.svg'
 const stk = (n,css) => `<img class="sticker" src="assets/stickers/${n}.png" style="${css}" alt="">`;
 const meta = (l,r) => `<div class="meta"><span>${l}</span><span>${r}</span></div>`;
 const foot = (pg) => `<div class="foot"><span>The Bright Collective × Garage</span><span>${String(pg).padStart(2,'0')}</span></div>`;
-const url = h => C[h][1]=='TT' ? `https://www.tiktok.com/@${h}` : `https://www.instagram.com/${h}/`;
+const url = h => ({TT:`https://www.tiktok.com/@${h}`, YT:`https://www.youtube.com/@${h}`})[C[h][1]] || `https://www.instagram.com/${h}/`;
+const PF = {TT:'TikTok', IG:'IG', YT:'YouTube'};
 const avatar = h => `<div class="ph"><img src="assets/creators/${h}.jpg" alt="${C[h][0]}"></div>`;
-const person = h => { const [n,pf,f,note]=C[h]; return `<a class="person" href="${url(h)}" target="_blank">${avatar(h)}<div class="nm">${n}</div>${note?`<div class="note">${note}</div>`:''}<div class="hd">@${h}</div><div class="fl"><span class="pf">${pf=='TT'?'TIKTOK':'IG'}</span>${f?fmt(f):''}</div></a>`; };
+const person = h => { const [n,pf,f,note]=C[h]; return `<a class="person" href="${url(h)}" target="_blank">${avatar(h)}<div class="nm">${n}</div>${note?`<div class="note">${note}</div>`:''}<div class="hd">@${h}</div><div class="fl"><span class="pf">${PF[pf].toUpperCase()}</span>${f?fmt(f):''}</div></a>`; };
 
 const S = [];
 // 1 cover
@@ -280,12 +310,14 @@ S.push(()=>`<section class="slide asks">
 S.push(()=>{
   const li = p => CATS.map((c,i)=>c.p==p?`<li><span>${String(i+1).padStart(2,'0')}</span>${c.t}</li>`:'').join('');
   return `<section class="slide eco">
-  ${meta('<b>The Content Ecosystem</b>','2 Pillars · 6 Formats')}
+  ${meta('<b>The Content Ecosystem</b>',`${Object.keys(P).length} Pillars · ${CATS.length} Formats`)}
   <h2>The Content <span class="brush" style="--c:var(--yellow)">Ecosystem</span></h2>
-  <div class="lead">Δύο pillars, έξι τρόποι να πούμε «ναι»</div>
+  <div class="lead">Τέσσερα pillars, επτά τρόποι να πούμε «ναι»</div>
   <div class="pillars">
-    <div class="pillar" style="--c:var(--magenta)"><div class="k">Pillar 01</div><h3>Garage<br>Unfiltered</h3><p>Edgy, entertainment-led και activation-driven περιεχόμενο.</p><ul>${li('unf')}</ul></div>
-    <div class="pillar" style="--c:var(--yellow)"><div class="k">Pillar 02</div><h3>Anti-Maybe<br>Campaign</h3><p>Πιο φυσικό, lifestyle-driven περιεχόμενο με οργανική παρουσία του προϊόντος.</p><ul>${li('anti')}</ul></div>
+    <div class="pillar" style="--c:var(--magenta)"><div class="k">Pillar 01</div><h3>Garage Unfiltered</h3><p>Edgy, entertainment-led και activation-driven περιεχόμενο.</p><ul>${li('unf')}</ul></div>
+    <div class="pillar" style="--c:var(--yellow)"><div class="k">Pillar 02</div><h3>Anti-Maybe Campaign</h3><p>Πιο φυσικό, lifestyle-driven περιεχόμενο με οργανική παρουσία του προϊόντος.</p><ul>${li('anti')}</ul></div>
+    <div class="pillar" style="--c:var(--cyan)"><div class="k">Pillar 03</div><h3>Gaming</h3><p>Συνεργαζόμαστε με gaming influencers για την οργανική ενσωμάτωση του Garage στα streams τους.</p><ul>${li('gaming')}</ul></div>
+    <div class="pillar" style="--c:var(--lime)"><div class="k">Pillar 04</div><h3>Music</h3><p>Συνεργαζόμαστε με DJs και μουσικούς creators, ενσωματώνοντας το Garage στην καθιερωμένη αισθητική τους.</p><ul>${li('music')}</ul></div>
   </div>
   ${stk('karate','right:120px;top:130px;width:120px;transform:rotate(-6deg)')}
   ${foot(3)}
@@ -293,17 +325,16 @@ S.push(()=>{
 // 4 hub: Garage in the centre, every format around it in a circle (30/11, no pillar names)
 S.push(pg=>{
   const CX=960, CY=560;
-  // index in CATS -> position: Unfiltered on the left, Anti-Maybe on the right
-  // seven nodes evenly on an ellipse, clockwise from the left; Made by Bright at the bottom
-  const RX=640, RY=330, ang = k => (90 + 102.86 + k*360/7) * Math.PI/180;
+  // every format evenly on an ellipse, clockwise from the left; Made by Bright is the last node
+  const N = CATS.length + 1, RX=640, RY=330, ang = k => (180 + k*360/N) * Math.PI/180;
   const spot = k => [Math.round(CX + RX*Math.cos(ang(k))), Math.round(CY + RY*Math.sin(ang(k)))];
   const nodes = CATS.map((c,i)=>{ const [x,y]=spot(i); const n=c.g.flatMap(g=>g.h).length;
-    return {x,y,c:c.c,html:`<div class="node" style="left:${x}px;top:${y}px;--c:${c.c}"><div class="n">${String(i+1).padStart(2,'0')}</div><h3>${c.t}</h3><div class="s">${n} ${i==5?'pages &amp; creators':'creators'}</div></div>`}; });
-  const [bx,by]=spot(6);
+    return {x,y,c:c.c,html:`<div class="node" style="left:${x}px;top:${y}px;--c:${c.c}"><div class="n">${String(i+1).padStart(2,'0')}</div><h3>${c.t}</h3><div class="s">${n} ${c.u||'creators'}</div></div>`}; });
+  const [bx,by]=spot(N-1);
   nodes.push({x:bx,y:by,c:'var(--ink)',dash:1,html:`<div class="node bright" style="left:${bx}px;top:${by}px;--c:var(--ink)"><div class="n">+ Made by Bright</div><h3>Memes &amp; Short Content</h3><div class="s">~8 κομμάτια τον μήνα</div></div>`});
   const wires = nodes.map(n=>`<line x1="${CX}" y1="${CY}" x2="${n.x}" y2="${n.y}" stroke="${n.c}" stroke-width="3" ${n.dash?'stroke-dasharray="10 10"':''} opacity=".85"/>`).join('');
   return `<section class="slide hub">
-  ${meta('<b>Garage στο κέντρο</b>','6 Formats + Bright')}
+  ${meta('<b>Garage στο κέντρο</b>',`${CATS.length} Formats + Bright`)}
   <svg class="wires" viewBox="0 0 1920 1080">${wires}</svg>
   <div class="core"><img src="${LOGO}" alt="Garage"></div>
   ${nodes.map(n=>n.html).join('')}
@@ -312,10 +343,10 @@ S.push(pg=>{
 // 5–10 categories
 CATS.forEach((c,i)=>S.push(pg=>{
   const groups = c.g.map(g=>`<div class="group" style="--w:${g.w||150}px">
-      <div class="people">${g.h.map(person).join(g.x?'<span class="x">×</span>':'')}</div>
+      ${g.h.length?`<div class="people"${c.cols?` style="display:grid;grid-template-columns:repeat(${c.cols},auto);justify-content:start"`:''}>${g.h.map(person).join(g.x?'<span class="x">×</span>':'')}</div>`:''}
       <div class="idea">${g.i?`<span class="lbl">Η ιδέα</span>${g.i}`:''}${g.r?`<a class="ref" href="${g.r}" target="_blank">Reference ↗</a>`:''}</div>
     </div>`).join('');
-  return `<section class="slide cat${c.grid?' grid2':''}" style="--c:${c.c}">
+  return `<section class="slide cat${c.grid?' grid2':''}${c.stack?' stack':''}" style="--c:${c.c}">
   ${meta(`<b>${String(i+1).padStart(2,'0')} · ${c.t}</b>`, P[c.p].name)}
   <div class="left">
     <div class="num">${String(i+1).padStart(2,'0')}</div>
@@ -351,8 +382,8 @@ S.push(pg=>{
   const all = CATS.flatMap(c=>c.g.flatMap(g=>g.h));
   const reach = all.reduce((a,h)=>a+(C[h][2]||0),0);
   const tt = all.filter(h=>C[h][1]=='TT').length;
-  const cols = CATS.map((c,i)=>`<div style="--c:${c.c}"><div class="colh">${String(i+1).padStart(2,'0')}<br>${c.t}</div>
-     ${c.g.flatMap(g=>g.h).map(h=>`<a class="row" href="${url(h)}" target="_blank">${avatar(h)}<div class="t">${C[h][0]}<small>${C[h][1]=='TT'?'TikTok':'IG'}${C[h][2]?' · '+fmt(C[h][2]):''}</small></div></a>`).join('')}</div>`).join('');
+  const cols = CATS.map((c,i)=>{ const hs=c.g.flatMap(g=>g.h); return `<div style="--c:${c.c}"${hs.length>8?' class="two"':''}><div class="colh">${String(i+1).padStart(2,'0')}<br>${c.t}</div><div class="rows">
+     ${hs.map(h=>`<a class="row" href="${url(h)}" target="_blank">${avatar(h)}<div class="t">${C[h][0]}<small>${PF[C[h][1]]}${C[h][2]?' · '+fmt(C[h][2]):''}</small></div></a>`).join('')}</div></div>`}).join('');
   return `<section class="slide ov">
   ${meta('<b>Η λίστα με μια ματιά</b>','Creators &amp; Pages')}
   <h2>Το <span class="brush" style="--c:var(--magenta)">roster</span></h2>
